@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在同一瀏覽器的兩個分頁試用助理草稿版本核對。">
+  <title>個人 AI 助理｜草稿核對</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="助理展示">
+      <a href="https://peca-github-demo.peca12968.chatgpt.site/">GitHub Demo 工作台</a>
+      <a href="https://peca-app-demos.peca12968.chatgpt.site/assistant-eval/">回答評測</a>
+    </nav>
+    <header>
+      <p>個人 AI 助理網頁版</p>
+      <h1>草稿核對</h1>
+      <p>打開第二個分頁，在同一段對話各自輸入文字。先儲存其中一頁，再到另一頁核對兩個版本。</p>
+    </header>
+    <section aria-label="編輯草稿">
+      <div class="toolbar">
+        <label for="session">示範對話</label>
+        <select id="session" disabled>
+          <option value="requirements">需求討論</option>
+          <option value="handoff">交班紀錄</option>
+        </select>
+        <a id="second-tab" href="./" target="_blank" rel="noopener">開啟第二個分頁 ↗</a>
+      </div>
+      <label for="draft">訊息草稿</label>
+      <textarea id="draft" rows="8" maxlength="64000" placeholder="例如，下週先確認自取流程。" disabled></textarea>
+      <div class="toolbar actions">
+        <button id="save" class="primary" type="button" disabled>儲存草稿</button>
+        <button id="review" type="button" hidden>核對草稿</button>
+        <span id="status" role="status">正在讀取草稿…</span>
+      </div>
+    </section>
+    <p class="footnote">草稿保存在目前瀏覽器。這個展示涵蓋版本比對與跨分頁同步。</p>
+  </main>
+  <dialog id="comparison" aria-labelledby="comparison-title">
+    <h2 id="comparison-title">核對草稿</h2>
+    <div class="versions">
+      <article><h3>目前輸入</h3><pre id="editor-text"></pre></article>
+      <article><h3 id="saved-title">已儲存版本</h3><pre id="saved-text"></pre></article>
+    </div>
+    <p id="review-status" role="status"></p>
+    <form method="dialog" class="toolbar">
+      <button id="keep" class="primary" type="button">保留目前輸入</button>
+      <button id="adopt" type="button">採用已儲存版本</button>
+      <button value="close">關閉</button>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -37,6 +37,10 @@ ASP.NET Core .NET 10、本機 IIS、HTML 介面。站台使用 127.0.0.1:18765�
 
 程式保存在 F 槽本機 Git。runtime、deploy、資料庫、對話、模型權重、適配器和桌面連線金鑰都由 Git 忽略。
 
+## 線上草稿 Demo
+
+[私人試玩](https://peca-app-demos.peca12968.chatgpt.site/assistant-drafts/)可以在同一個瀏覽器的兩個分頁儲存草稿並核對衝突。網頁使用 IndexedDB 交易實作草稿版本比對，沿用桌面橋接層的先核對版本再寫入規則。頁面需要手動儲存，資料留在目前的瀏覽器，不會連到桌面助理。
+
 ## 接入現有個人助理
 
 網站維持獨立專案，桌面橋接沿用原助理的 SQLite、確認佇列與模型環境。`bridge/assistant-core.patch` 保存這次接入原助理的程式碼，二進位執行環境和權重沿用 F 槽的已安裝版本。相容基線為原助理提交 `3cd62d0adc2c1b72b5afa4b14fb842658f8b8b0e`。在相容的原助理 checkout 先以 `git apply --check` 驗證這份補丁。有了接入後的版本，即可在同一 Windows 登入工作階段從桌面啟動網站。
