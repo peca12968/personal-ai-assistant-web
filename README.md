@@ -1,5 +1,7 @@
 # 個人 AI 助理的 IIS 網頁
 
+> 網頁與助理核心已在同一個倉庫維護。現行原始碼、建置與 IIS 部署說明請參閱 [personal-ai-assistant 的 `web/` 目錄](https://github.com/peca12968/personal-ai-assistant/tree/main/web)。此處保留舊版網頁與橋接補丁的歷史。
+
 ASP.NET Core .NET 10、本機 IIS、HTML 介面。站台使用 127.0.0.1:18765，模型和 SQLite 保存在 F 槽個人助理專案。
 
 - 開機後首次開啟桌面捷徑時，使用模型和訓練都關閉。
